@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>AI Motion Studio</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--text:#f6f4fa;--muted:#aaa6b5;--line:#302c3a;--accent:#b99aff;--green:#28d486;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#302345 0%,#09090d 50%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{max-width:1160px;margin:auto;padding:24px 20px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:20px;letter-spacing:.5px}.brand span{color:var(--accent)}
+button,input,textarea,select{font:inherit}.btn{border:1px solid var(--line);background:#201c29;color:var(--text);border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:#160e20}.btn.green{background:var(--green);border-color:var(--green);color:#07180f}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{max-width:1160px;margin:42px auto 24px;padding:20px;text-align:center}.eyebrow{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.05;margin:12px 0}.hero p{max-width:580px;margin:auto;color:var(--muted);line-height:1.9}
+.toolbar{max-width:1160px;margin:26px auto 18px;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;outline:none}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 13px;cursor:pointer}.filter.active{background:#302342;color:#eadcff;border-color:#72579b}
+.grid{max-width:1160px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}.card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#1a1922,#111117)}.preview{aspect-ratio:9/13;background:#191821;overflow:hidden}.preview video,.preview iframe,.preview img{width:100%;height:100%;object-fit:cover;border:0}.placeholder{height:100%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#5b4773,#17151e 55%,#0b0b10);font-size:50px}.body{padding:14px}.tag{display:inline-block;background:#2c223a;color:#d7c3ff;padding:4px 8px;border-radius:7px;font-size:11px;margin-bottom:8px}.body h2{font-size:17px;margin:0 0 5px}.body p{font-size:13px;color:var(--muted);line-height:1.65;min-height:42px;margin:0 0 13px}.use{display:block;text-align:center;text-decoration:none;background:var(--green);color:#06170e;border-radius:10px;padding:12px;font-weight:900}.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:55px 15px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#777381;font-size:12px;padding:0 15px 28px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:9;padding:16px;overflow:auto}.modal.show{display:grid;place-items:center}.panel{width:min(590px,100%);background:#15141d;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 25px 90px #000a}.panel h2{margin:0 0 5px}.hint{color:var(--muted);font-size:12px;line-height:1.75;margin:0 0 15px}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;margin-bottom:6px;color:#ded9e8}.field input,.field textarea,.field select{width:100%;background:#0c0b12;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}.field textarea{min-height:65px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px;min-height:18px}.status.error{color:#ff9696}.status.ok{color:#80eab5}.admin-list{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #292632;padding:9px 0;font-size:13px}.admin-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.admin-row button{padding:6px 9px;font-size:11px}
+@media(max-width:560px){header{padding-top:17px}.hero{margin-top:22px}.toolbar{padding:0 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 45px}.card{border-radius:13px}.body{padding:10px}.body h2{font-size:14px}.body p{font-size:11px;min-height:50px}.use{font-size:11px;padding:10px}.preview{aspect-ratio:3/4}}
+</style>
+</head>
+<body>
+<header><div class="brand">AI <span>MOTION</span> STUDIO</div><button class="btn" id="adminOpen">لوحة الإدارة ⚙</button></header>
+<section class="hero"><div class="eyebrow">AI IMAGES • AI VIDEOS • CAPCUT</div><h1>شاهد الفكرة.<br><span style="color:#c3a8ff">واستخدم القالب.</span></h1><p>اكتشف صور وفيديوهات الذكاء الاصطناعي، شاهد الإبداع، وانتقل مباشرة إلى قالب CapCut لتجربته بنفسك.</p></section>
+<section class="toolbar"><input class="search" id="search" placeholder="ابحث عن فيديو أو تأثير..."><div class="filters" id="filters"><button class="filter active" data-cat="الكل">الكل</button><button class="filter" data-cat="Cinematic">Cinematic</button><button class="filter" data-cat="Portrait">Portrait</button><button class="filter" data-cat="AI Effects">AI Effects</button><button class="filter" data-cat="Other">Other</button></div></section>
+<main class="grid" id="gallery"><div class="empty">جاري تحميل الفيديوهات...</div></main>
+<footer>© <span id="year"></span> AI Motion Studio · Made for creators</footer>
+
+<div class="modal" id="modal"><div class="panel">
+ <h2>لوحة إدارة الموقع</h2><p class="hint">سجّل الدخول بحساب الإدارة، ثم ارفع صورة أو فيديو من هاتفك مباشرة أو استخدم رابطًا مباشرًا. سيظهر المنشور للزوار بعد نشره.</p>
+ <div id="loginBox">
+  <label class="field"><span>البريد الإلكتروني</span><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></label>
+  <label class="field"><span>كلمة المرور</span><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الإدارة"></label>
+  <div class="actions"><button class="btn primary" id="login">تسجيل الدخول</button><button class="btn" id="close">إغلاق</button></div>
+ </div>
+ <div id="manageBox" hidden>
+  <div class="status ok" id="signedAs"></div>
+  <label class="field"><span>عنوان الفيديو</span><input id="title" placeholder="مثال: Cinematic AI Effect"></label>
+  <label class="field"><span>التصنيف</span><select id="category"><option>Cinematic</option><option>Portrait</option><option>AI Effects</option><option>Other</option></select></label>
+  <label class="field"><span>نوع المنشور</span><select id="mediaType"><option value="video">فيديو AI</option><option value="image">صورة AI</option></select></label>
+  <label class="field"><span>ارفع الصورة أو الفيديو من هاتفك</span><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"></label><p class="hint">يمكنك اختيار ملف من معرض الهاتف مباشرة. الحد الأقصى المقترح 50 ميجابايت للملف.</p><label class="field"><span>أو ضع رابطًا مباشرًا للوسيط (اختياري)</span><input id="mediaUrl" placeholder="https://..."></label>
+  <label class="field"><span>رابط صورة الغلاف للفيديو (اختياري)</span><input id="cover" placeholder="https://..."></label>
+  <label class="field"><span>وصف قصير</span><textarea id="description" placeholder="وصف الفيديو..."></textarea></label>
+  <label class="field"><span>رابط قالب CapCut</span><input id="capcut" placeholder="https://www.capcut.com/..."></label>
+  <div class="actions"><button class="btn green" id="add">نشر الفيديو</button><button class="btn" id="logout">تسجيل الخروج</button><button class="btn" id="close2">إغلاق</button></div>
+  <div class="admin-list"><strong>فيديوهاتك المنشورة</strong><div id="adminList"></div></div>
+ </div>
+ <div class="status" id="status"></div>
+</div></div>
+
+<!-- Supabase client: public anon key is intended for browser use; protect data with RLS policies. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* STEP 1: paste your Supabase Project URL and anon/public key here after setup. */
+const SUPABASE_URL = "https://ggkpffzbuoajqvupgekk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_f4J_bwHQ7xNAI7eVZbh6Nw_5NBLeBAY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const client = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let videos=[],cat="الكل";
+const $=id=>document.getElementById(id);
+function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function youtube(url){try{const u=new URL(url);let id=u.hostname.includes("youtu.be")?u.pathname.slice(1):u.searchParams.get("v");if(u.pathname.includes("/embed/"))id=u.pathname.split("/embed/")[1];return id?"https://www.youtube-nocookie.com/embed/"+id:null}catch{return null}}
+function draw(){
+ const q=$("search").value.trim().toLowerCase(), list=videos.filter(v=>(cat==="الكل"||v.category===cat)&&(`${v.title} ${v.description||""} ${v.category}`).toLowerCase().includes(q));
+ $("gallery").innerHTML=list.length?list.map(v=>{const isImage=v.media_type==="image";const mediaUrl=isImage?(v.image_url||""):(v.video_url||"");const y=!isImage?youtube(mediaUrl):null;let m=isImage?(mediaUrl?`<img src="${safe(mediaUrl)}" alt="${safe(v.title)}" loading="lazy">`:`<div class="placeholder">✧</div>`):(mediaUrl?(y?`<iframe src="${safe(y)}" title="${safe(v.title)}" loading="lazy" allowfullscreen></iframe>`:`<video src="${safe(mediaUrl)}" ${v.cover_url?`poster="${safe(v.cover_url)}"`:""} controls playsinline preload="metadata"></video>`):(v.cover_url?`<img src="${safe(v.cover_url)}" alt="${safe(v.title)}">`:`<div class="placeholder">✦</div>`));return `<article class="card"><div class="preview">${m}</div><div class="body"><span class="tag">${isImage?"AI Image":safe(v.category)}</span><h2>${safe(v.title)}</h2><p>${safe(v.description)}</p><a class="use" href="${safe(v.capcut_url)}" target="_blank" rel="noopener">استخدم القالب على CapCut ↗</a></div></article>`}).join(""):'<div class="empty">لا توجد فيديوهات هنا حتى الآن.</div>';
+}
+function msg(t,err=false){$("status").textContent=t;$("status").className="status "+(err?"error":"ok")}
+async function load(){if(!client){videos=[];draw();return}const {data,error}=await client.from("videos").select("*").eq("is_published",true).order("created_at",{ascending:false});if(error){console.error(error);$("gallery").innerHTML='<div class="empty">تعذر تحميل الفيديوهات. راجع إعداد قاعدة البيانات.</div>';return}videos=data||[];draw()}
+function validUrl(s){try{const u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}}
+$("adminOpen").onclick=()=>{$("modal").classList.add("show");$("status").textContent="";if(!client){$("loginBox").hidden=true;$("manageBox").hidden=false;$("manageBox").innerHTML='<p class="hint">الموقع لم يتم ربطه بقاعدة البيانات بعد. أكمل خطوات ملف SETUP_AR.txt ثم ضع بيانات Supabase في index.html.</p><button class="btn" id="close3">إغلاق</button>';$("close3").onclick=()=>$("modal").classList.remove("show");return}refreshAuth()};
+$("close").onclick=$("close2").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+async function refreshAuth(){const {data:{session}}=await client.auth.getSession();$("loginBox").hidden=!!session;$("manageBox").hidden=!session;if(session){$("signedAs").textContent="تم تسجيل الدخول: "+session.user.email;await adminList()}}
+$("login").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){msg(error.message,true);return}msg("تم تسجيل الدخول.");await refreshAuth()};
+$("logout").onclick=async()=>{await client.auth.signOut();await refreshAuth();msg("تم تسجيل الخروج.")};
+async function adminList(){const {data,error}=await client.from("videos").select("id,title").order("created_at",{ascending:false});if(error){$("adminList").textContent=error.message;return}$("adminList").innerHTML=(data||[]).map(v=>`<div class="admin-row"><span>${safe(v.title)}</span><button class="btn danger" data-delete="${safe(v.id)}">حذف</button></div>`).join("")||'<p class="hint">لا توجد فيديوهات بعد.</p>';document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذا الفيديو؟"))return;const {error}=await client.from("videos").delete().eq("id",b.dataset.delete);if(error){msg(error.message,true);return}await load();await adminList();msg("تم حذف الفيديو.")})}
+$("add").onclick=async()=>{const title=$("title").value.trim(),mediaUrl=$("mediaUrl").value.trim(),mediaType=$("mediaType").value,cover=$("cover").value.trim(),capcut=$("capcut").value.trim(),file=$("mediaFile").files[0];
+ if(!title||(!mediaUrl&&!file)||!capcut){msg("اكتب العنوان وأضف ملفًا أو رابطًا مباشرًا، ورابط قالب CapCut.",true);return}
+ if(!validUrl(capcut)||(mediaUrl&&!validUrl(mediaUrl))||(cover&&!validUrl(cover))){msg("تأكد أن كل الروابط تبدأ بـ https:// أو http://",true);return}
+ if(file){const image=file.type.startsWith("image/"),video=file.type.startsWith("video/");if((mediaType==="image"&&!image)||(mediaType==="video"&&!video)){msg("نوع الملف لا يطابق نوع المنشور المختار.",true);return}if(file.size>50*1024*1024){msg("حجم الملف أكبر من 50 ميجابايت. اختر ملفًا أصغر.",true);return}}
+ const {data:{user}}=await client.auth.getUser();let finalUrl=mediaUrl;
+ if(file){msg("جاري رفع الملف... لا تغلق الصفحة.");const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=user.id+"/"+Date.now()+"-"+cleanName;const {data:uploaded,error:uploadError}=await client.storage.from("ai-media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(uploadError){msg("تعذر رفع الملف: "+uploadError.message+". تأكد من تشغيل إعدادات التخزين في SQL.",true);return}finalUrl=client.storage.from("ai-media").getPublicUrl(uploaded.path).data.publicUrl}
+ const row={title,category:$("category").value,media_type:mediaType,image_url:mediaType==="image"?finalUrl:null,video_url:mediaType==="video"?finalUrl:null,cover_url:cover||null,description:$("description").value.trim(),capcut_url:capcut,is_published:true,owner_id:user.id};const {error}=await client.from("videos").insert(row);if(error){msg("تم رفع الملف لكن تعذر نشر المنشور: "+error.message,true);return}["title","mediaUrl","cover","description","capcut"].forEach(id=>$(id).value="");$("mediaFile").value="";await load();await adminList();msg("تم النشر بنجاح وأصبح ظاهرًا للزوار.")};
+$("search").oninput=draw;document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");cat=b.dataset.cat;draw()});
+$("year").textContent=new Date().getFullYear();load();
+</script></body></html>
